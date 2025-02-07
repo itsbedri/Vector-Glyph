@@ -25,13 +25,16 @@ Vig is a simple, command-line text editor built in Python. It provides basic fil
         ```bash
         pip install pyinstaller
         ```
+
+
     *   Build the executable:
         ```bash
-        open Vig (an exe file)
+        1. pyinstaller --onefile Vig.py
+        2. open Vig (an exe file)
         ```
         This will create a standalone executable (`Vig.exe` on Windows, `Vig` on Linux/macOS) in the `dist` folder. The `--onefile` option creates a single file, and `--hidden-import msvcrt` is often needed on Windows to ensure proper keyboard input handling.
 
-4.  **Run:**
+3.  **Run:**
     *   **Executable (Recommended):**  Navigate to the `dist` folder in your terminal and run the executable (e.g., `./Vig` on Linux/macOS, `Vig.exe` on Windows). You can also copy the executable to a different location.
     *    **From Source** `python Vig.py`
 
