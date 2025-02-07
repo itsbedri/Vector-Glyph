@@ -1,7 +1,9 @@
 import os
 import msvcrt
 import sys
-import time  # Import the time module
+import time
+import platform 
+
 
 def edit_file_msvcrt(filename, directory="."):
     filepath = os.path.join(directory, filename)
@@ -86,6 +88,7 @@ def edit_file_msvcrt(filename, directory="."):
                     print("\b", end="", flush=True)
         print("\r\033[K", end="", flush=True)
 
+
 def create_file(filename, directory="."):
     filepath = os.path.join(directory, filename)
     try:
@@ -95,6 +98,7 @@ def create_file(filename, directory="."):
         print(f"Error: File '{filename}' already exists in '{directory}'.")
     except Exception as e:
         print(f"An unexpected error occurred: {e}")
+
 
 def read_file(filename, directory="."):
     filepath = os.path.join(directory, filename)
@@ -113,34 +117,43 @@ def read_file(filename, directory="."):
     except Exception as e:
         print(f"An unexpected error occurred: {e}")
 
-def list_files(directory):
+
+def list_files(directory="."):
     try:
-        files = [f for f in os.listdir(directory) if os.path.isfile(os.path.join(directory, f)) and f.endswith(".txt")]
+        files = [
+            f
+            for f in os.listdir(directory)
+            if os.path.isfile(os.path.join(directory, f)) and f.endswith(".txt")
+        ]
         if files:
-            print("Available text files:")
+            print(f"Available text files in '{directory}':")
             for f in files:
                 print(f"- {f}")
         else:
-            print("No text files found in the specified directory.")
+            print(f"No text files found in '{directory}'.")
     except FileNotFoundError:
         print(f"Error: Directory '{directory}' not found.")
     except Exception as e:
         print(f"An unexpected error occurred: {e}")
 
+
+def clear_screen():
+    """Clears the terminal screen."""
+    os.system("cls" if platform.system() == "Windows" else "clear")
+
+
 def main():
     current_directory = "."
 
-    # --- Welcome Message ---
     welcome_message = r"""
  __      __   _               _____       __    ___      
  \ \    / /__| |__ ___ __    |_   _|___   \ \  / (_)  __ _ 
   \ \/\/ / -_) / _/ _ \___|    | |/ _ \    \ \/ /| | / _` |
    \_/\_/\___|_\__\___/        |_|\___/     \__/ |_| \__, |
                                                       |___/ 
-
-    """
+"""
     print(welcome_message)
-    print("Welcome to Vin - Your CLI Text Editor")  # Updated welcome message
+    print("Welcome to Vin - Your CLI Text Editor")
     time.sleep(1.5)
 
     while True:
@@ -155,20 +168,34 @@ def main():
         if command == "exit":
             break
         elif command == "help":
-            print("Available commands: create, read, edit, list, cd, exit, help")
+            print("Available commands: create, read, edit, list, cd, clear, exit, help")  # Updated help
         elif command == "cd":
             if len(command_parts) > 1:
                 new_directory = command_parts[1]
-                try:
-                    os.chdir(new_directory)
-                    current_directory = os.getcwd()
-                    print(f"Changed directory to: {current_directory}")
-                except FileNotFoundError:
-                    print(f"Error: Directory '{new_directory}' not found.")
-                except NotADirectoryError:
-                    print(f"Error: '{new_directory}' is not a directory.")
+                if new_directory == "..":
+                    try:
+                        current_directory = os.path.abspath(
+                            os.path.join(current_directory, os.pardir)
+                        )
+                        os.chdir(current_directory)  # Change to the new directory
+                        # print(f"Changed directory to: {current_directory}") # REMOVED PRINT STATEMENT
+                    except Exception as e:
+                        print(f"Error changing directory: {e}")
+                else:
+                    try:
+                        new_directory_abs = os.path.abspath(
+                            os.path.join(current_directory, new_directory)
+                        )
+                        os.chdir(new_directory_abs)
+                        current_directory = os.getcwd()
+                        # print(f"Changed directory to: {current_directory}") # REMOVED PRINT STATEMENT
+                    except FileNotFoundError:
+                        print(f"Error: Directory '{new_directory}' not found.")
+                    except NotADirectoryError:
+                        print(f"Error: '{new_directory}' is not a directory.")
             else:
-                print("Usage: cd <directory>")
+                print("Usage: cd <directory> or cd ..")
+
         elif command in ("create", "read", "edit"):
             if len(command_parts) > 1:
                 filename = command_parts[1]
@@ -183,9 +210,22 @@ def main():
             else:
                 print(f"Error: Filename is required for '{command}' command.")
         elif command == "list":
-            list_files(current_directory)
+            if len(command_parts) > 1:
+                directory = command_parts[1]
+                try:
+                    new_directory_abs = os.path.abspath(
+                        os.path.join(current_directory, directory)
+                    )
+                    list_files(new_directory_abs)
+                except Exception as e:
+                    print("Error while listing the files")
+            else:
+                list_files(current_directory)
+        elif command == "clear":  # Added clear command
+            clear_screen()
         else:
             print(f"Invalid command: {command}. Type 'help' for a list of commands.")
+
 
 if __name__ == "__main__":
     main()
