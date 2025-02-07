@@ -17,6 +17,14 @@ Vig is a simple, command-line text editor built in Python. It provides basic fil
 
 ## Installation
 
+FIRST WAY:
+   YOu can just download the Vig.exe
+
+
+
+
+SECOND WAY:
+
 1.  **Prerequisites:** You need Python 3 installed on your system.
 2.  **Download:** Clone this repository or download the `Vig.py` file.
 3.  **Build Executable (Recommended):**
