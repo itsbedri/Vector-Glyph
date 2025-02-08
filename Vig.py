@@ -2,7 +2,7 @@ import os
 import msvcrt
 import sys
 import time
-import platform 
+import platform
 
 
 def edit_file_msvcrt(filename, directory="."):
@@ -21,8 +21,10 @@ def edit_file_msvcrt(filename, directory="."):
 
     while True:
         try:
-            row_str = input(f"Enter line number to edit (1-{len(lines) if lines else 1}, or 'new' for a new line): ")
-            if row_str.lower() == 'new':
+            row_str = input(
+                f"Enter line number to edit (1-{len(lines) if lines else 1}, or 'new' for a new line): "
+            )
+            if row_str.lower() == "new":
                 lines.append("")
                 row = len(lines) - 1
                 break
@@ -30,7 +32,9 @@ def edit_file_msvcrt(filename, directory="."):
             if 0 <= row < len(lines):
                 break
             else:
-                print(f"Invalid line number. Please enter a number between 1 and {len(lines)}.")
+                print(
+                    f"Invalid line number. Please enter a number between 1 and {len(lines)}."
+                )
         except ValueError:
             print("Invalid input. Please enter a number or 'new'.")
 
@@ -41,7 +45,7 @@ def edit_file_msvcrt(filename, directory="."):
         while True:
             char = msvcrt.getch()
 
-            if char == b'\x1b':
+            if char == b"\x1b":
                 try:
                     with open(filepath, "w") as f:
                         f.write("\n".join(lines))
@@ -50,36 +54,36 @@ def edit_file_msvcrt(filename, directory="."):
                     print(f"Error while saving: {e}")
                 return
 
-            elif char == b'\r':
+            elif char == b"\r":
                 break
 
-            elif char == b'\x08':
+            elif char == b"\x08":
                 if col > 0:
-                    lines[row] = lines[row][:col - 1] + lines[row][col:]
+                    lines[row] = lines[row][: col - 1] + lines[row][col:]
                     col -= 1
                     print("\b \b", end="", flush=True)
-            elif char == b'\xe0':
+            elif char == b"\xe0":
                 char = msvcrt.getch()
-                if char == b'H':
+                if char == b"H":
                     if row > 0:
                         row -= 1
                         print("\r\033[K", end="", flush=True)
                         break
-                elif char == b'P':
+                elif char == b"P":
                     if row < len(lines) - 1:
                         row += 1
                         print("\r\033[K", end="", flush=True)
                         break
-                elif char == b'K':
+                elif char == b"K":
                     if col > 0:
                         col -= 1
                         print("\b", end="", flush=True)
-                elif char == b'M':
+                elif char == b"M":
                     if col < len(lines[row]):
                         col += 1
                         print(lines[row][col - 1], end="", flush=True)
 
-            elif char >= b' ' and char <= b'~':
+            elif char >= b" " and char <= b"~":
                 char_str = char.decode("utf-8")
                 lines[row] = lines[row][:col] + char_str + lines[row][col:]
                 print(lines[row][col:], end="", flush=True)
@@ -142,6 +146,22 @@ def clear_screen():
     os.system("cls" if platform.system() == "Windows" else "clear")
 
 
+def delete_file(filename, directory="."):
+    """Deletes a file."""
+    filepath = os.path.join(directory, filename)
+    try:
+        os.remove(filepath)
+        print(f"File '{filename}' deleted successfully.")
+    except FileNotFoundError:
+        print(f"Error: File '{filename}' not found in '{directory}'.")
+    except Exception as e:
+        print(f"An error occurred while deleting: {e}")
+
+
+def print_working_directory():
+    """Prints the current working directory."""
+    print(f"Current directory: {os.getcwd()}")
+
 def main():
     current_directory = "."
 
@@ -168,7 +188,9 @@ def main():
         if command == "exit":
             break
         elif command == "help":
-            print("Available commands: create, read, edit, list, cd, clear, exit, help")  # Updated help
+            print(
+                "Available commands: create, read, edit, list, cd, clear, delete, pwd, exit, help"
+            )  # Updated help
         elif command == "cd":
             if len(command_parts) > 1:
                 new_directory = command_parts[1]
@@ -177,8 +199,7 @@ def main():
                         current_directory = os.path.abspath(
                             os.path.join(current_directory, os.pardir)
                         )
-                        os.chdir(current_directory)  # Change to the new directory
-                        # print(f"Changed directory to: {current_directory}") # REMOVED PRINT STATEMENT
+                        os.chdir(current_directory)
                     except Exception as e:
                         print(f"Error changing directory: {e}")
                 else:
@@ -188,7 +209,6 @@ def main():
                         )
                         os.chdir(new_directory_abs)
                         current_directory = os.getcwd()
-                        # print(f"Changed directory to: {current_directory}") # REMOVED PRINT STATEMENT
                     except FileNotFoundError:
                         print(f"Error: Directory '{new_directory}' not found.")
                     except NotADirectoryError:
@@ -221,8 +241,18 @@ def main():
                     print("Error while listing the files")
             else:
                 list_files(current_directory)
-        elif command == "clear":  # Added clear command
+        elif command == "clear":
             clear_screen()
+        elif command == "delete":  # Added delete command
+            if len(command_parts) > 1:
+                filename = command_parts[1]
+                if not filename.endswith(".txt"):
+                    filename += ".txt"
+                delete_file(filename, current_directory)
+            else:
+                print("Error: Filename is required for 'delete' command.")
+        elif command == "pwd":  # Added pwd command
+            print_working_directory()
         else:
             print(f"Invalid command: {command}. Type 'help' for a list of commands.")
 
