@@ -4,7 +4,7 @@ CLI (command line utility)
 
 # Vig - Your Minimalist CLI Text Editor
 
-Vig is a simple, command-line text editor built in Python. It provides basic file creation, reading, editing, and listing capabilities, all within your terminal. It's designed to be lightweight and easy to use, with no external dependencies (after building the executable).
+Vig is a simple, command-line text editor built in Python. It provides basic file creation, reading, editing, listing, and deletion capabilities, all within your terminal.  It's designed to be lightweight and easy to use, with no external dependencies (after building the executable).
 
 ## Features
 
@@ -14,6 +14,8 @@ Vig is a simple, command-line text editor built in Python. It provides basic fil
 *   **List:** List available text files in the current directory (or a specified directory).
 *   **Change Directory (cd):** Navigate between directories within the editor (`cd <directory>` or `cd ..`).
 *   **Clear:** Clear the terminal screen.
+*   **Delete:** Delete text files.
+*   **pwd:** Print the current working directory.
 *   **Cross Platform:** Works on Linux, macOS, and Windows.
 
 ## Installation
@@ -48,7 +50,7 @@ Vig is a simple, command-line text editor built in Python. It provides basic fil
 
 ## Usage
 
-Once you run Vig, you'll be presented with a `>` prompt.  Here are the available commands:
+Once you run Vig, you'll be presented with a `>` prompt. Here are the available commands:
 
 *   **`create <filename>`:** Creates a new text file. The `.txt` extension is added automatically.  Example: `create myfile`.
 *   **`read <filename>`:** Reads and displays the contents of a text file with line numbers. Example: `read myfile`.
@@ -61,6 +63,8 @@ Once you run Vig, you'll be presented with a `>` prompt.  Here are the available
 *   **`list [<directory>]`:** Lists `.txt` files.  Without an argument, it lists files in the current directory.  With a directory argument, it lists files in that directory. Example: `list mydocs`.
 *   **`cd <directory>` or `cd ..`:** Changes the directory.  `cd ..` goes up one level. Example: `cd documents`.
 *   **`clear`:** Clears the terminal screen.
+*   **`delete <filename>`:** Deletes a text file. The `.txt` extension is added automatically if omitted. Example: `delete myfile`.
+*   **`pwd`:** Prints the current working directory.
 *   **`help`:** Shows available commands.
 *   **`exit`:** Quits Vig.
 
@@ -73,9 +77,11 @@ Once you run Vig, you'll be presented with a `>` prompt.  Here are the available
 5.  Press ESC to save and exit.
 6.  `read notes` (Displays `notes.txt` with line numbers).
 7.  `cd ..` (Goes up one directory).
-8.  `list` (Lists files in the new current directory).
-9. `clear` (Clears the screen)
-10. `exit` (Quits Vig).
+8.  `pwd` (Prints the current working directory path).
+9.  `list` (Lists files in the new current directory).
+10. `delete notes` (Deletes `notes.txt`).
+11. `clear` (Clears the screen)
+12. `exit` (Quits Vig).
 
 ## Limitations
 
